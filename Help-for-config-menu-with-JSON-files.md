@@ -1,19 +1,50 @@
 ## Content 
 1. What parts of menus can be configured? [>>>](https://github.com/kvichans/cuda_config_menu/wiki/Help-for-config-menu-with-JSON-files/#what-parts-of-menus-can-be-configured)
-2. Filling or addition? [>>>](https://github.com/kvichans/cuda_config_menu/wiki/Help-for-config-menu-with-JSON-files/#filling-or-addition)
-3. Different menus for different lexers or shared menu for all?
-4. JSON file format.
+2. Settings [>>>](https://github.com/kvichans/cuda_config_menu/wiki/Help-for-config-menu-with-JSON-files/#settings)
+3. JSON file format [>>>](https://github.com/kvichans/cuda_config_menu/wiki/Help-for-config-menu-with-JSON-files/#json-file-format)
 
 #### What parts of menus can be configured?
 CudaText (for version `"0.9.8"`) allows:
+ - Change all items of main menu (File/Edit/...).
  - Change all items of `File` except submenu `Open recent`.
  - Change all items of `Edit`, `Selection`, `Search`, `View`. 
  - No changeable items in `Plugins`, `Options`, `Help` (but its are complemented).
  - Change all items of local menu for main text.
  - No changeable items in other local menus.
- - Add/skip/rename/move items in main menu (File-Edit-...).
 
-#### Filling or addition?
+*Change all* means that you can rename/skip/move all native items and can add any others.
+
+Indeed you can at first clear all native items and then to fill with needed. Or save native and add needed to the end.
+
+Three submenu (`Plugins`, `Options`, `Help`) dont allow to clear but allow to add new items.
+
+Filling likes to create a tree as you can add not only commands but submenu too. Note that some submenus are autofilled:  
+ - `"recents"` - recent-files submenu (natively in `File`)
+ - `"themes"` - `Color-themes` submenu (natively in `Options`)
+ - `"plugins"` - `Plugins` submenu (natively as item of main menu)
+
+Need commands you can find in two collections:
+ - Part of native commands (see names into `py\cudatext_cmd.py` start with `cmd_` or `cCommand_`)
+ - All plugin commands (see `install.inf` files for all installed plugin or/and items of `settings\plugins.json`)
+
+#### Settings 
+After plugin installation (and once start) file `menu.json` appears in directory `settings`.
+It allows to repeat native menu and it is good to start experiments.
+Settings for plugin:
+- Option `"config_menus_from"` point to config file name as `"menu.json"` which will be searched into directory `settings`.
+- Option `"config_menus_on_start"` with values `true` or `false` to apply config file whan app starts.
+Better to save file `menu.json` with any name like `my-menu.json` and to point it in `user.json` for key `"config_menus_from"`.
+Note that key `"config_menus_from"` can has different values for different lexers. Thus you can use distinct menus. 
+For this you need open lexer settings (`Options/Settings - more/Settings - lexer overide`) and set value for key `"config_menus_from"`.
+Example:
+In `user.json`
+   `"config_menus_from":"menu.json"`
+In `lexer Python.json`
+   `"config_menus_from":"menu Python.json"`
+In `lexer JSON.json`
+   `"config_menus_from":"menu JSON.json"`
+
+#### JSON file format
 of file `menu.json` (as default for config menu) has the format.
 File structure is dict with pairs
 ```
