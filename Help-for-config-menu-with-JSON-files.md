@@ -1,5 +1,6 @@
-```
+Content of file `menu.json` (as default for config menu) has the format.
 File structure is dict with pairs
+```
     {<menu_pre_key>:{<configs-pre>}, <menu_pre_key>:{<config-pre>} ...}
 <menu_pre_key> from list                            (default menu entries)
     "top" "top-file" "top-edit" "top-sel" "top-sr" "top-view" "text"
