@@ -1,8 +1,19 @@
 ## Content 
-1. What parts of menus can be configured?
-2. Filling or addition?
+1. What parts of menus can be configured? [>>>](https://github.com/kvichans/cuda_config_menu/wiki/Help-for-config-menu-with-JSON-files/#what-parts-of-menus-can-be-configured)
+2. Filling or addition? [>>>](https://github.com/kvichans/cuda_config_menu/wiki/Help-for-config-menu-with-JSON-files/#filling-or-addition)
 3. Different menus for different lexers or shared menu for all?
-4. File format.
+4. JSON file format.
+
+#### What parts of menus can be configured?
+CudaText (for version `"0.9.8"`) allows:
+ - Change all items of `File` except submenu `Open recent`.
+ - Change all items of `Edit`, `Selection`, `Search`, `View`. 
+ - No changeable items in `Plugins`, `Options`, `Help` (but its are complemented).
+ - Change all items of local menu for main text.
+ - No changeable items in other local menus.
+ - Add/skip/rename/move items in main menu (File-Edit-...).
+
+#### Filling or addition?
 of file `menu.json` (as default for config menu) has the format.
 File structure is dict with pairs
 ```
