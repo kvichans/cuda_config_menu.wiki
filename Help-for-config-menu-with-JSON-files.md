@@ -1,4 +1,9 @@
-Content of file `menu.json` (as default for config menu) has the format.
+## Content 
+1. What parts of menus can be configured?
+2. Filling or addition?
+3. Different menus for different lexers or shared menu for all?
+4. File format.
+of file `menu.json` (as default for config menu) has the format.
 File structure is dict with pairs
 ```
     {<menu_pre_key>:{<configs-pre>}, <menu_pre_key>:{<config-pre>} ...}
