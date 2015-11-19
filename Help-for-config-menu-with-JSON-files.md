@@ -54,23 +54,31 @@ Brief view of file content:
 }
 ```
 Notes
- - Root keys (like "top-file"and "top-help" above) must be only from the list
-  *  "top","top-file","top-edit","top-sel","top-sr","top-view","top-op","top-help","text"
- - Root key "top" uses to rebuild main menu. You can use other names (Find instead Search), change order, skip something (Help?) or add new items.
- - Root key "text" uses to rebuild context (local) menu 
+ - Root keys (like `"top-file"` and `"top-help"` above) must be only from the list
+  *  `"top","top-file","top-edit","top-sel","top-sr","top-view","top-op","top-help","text"`
+ - Root key `"top"` uses to rebuild main menu. You can use other names (Find instead Search), change order, skip something (Help?) or add new items.
+ - Root key `"text"` uses to rebuild context (local) menu for editing text.
+ - Pair `"how":"clear"` uses to fill *as empty*. It is default.
+ - Pair `"how":"add"` uses to fill *at end*.
 
-of file `menu.json` (as default for config menu) has the format.
-File structure is dict with pairs
+Brief view of one branch:
 ```
-    {<menu_pre_key>:{<configs-pre>}, <menu_pre_key>:{<config-pre>} ...}
-<menu_pre_key> from list                            (default menu entries)
-    "top" "top-file" "top-edit" "top-sel" "top-sr" "top-view" "text"
-<config-pre> is dict with pairs
-    "how": "clear"|"add"                            ("add" to append (default), "clear" to 
-remove prev content)
-    "sub": [<config-item> ,<config-item> ...]
-<config-item> is dict with pairs
-    "cap": <visible name>|"-"                       ("-" for separator)
-    "cmd": <int command code>|<py-module,method>    (for cmd-item, ignored if "cap"=="-")
-    "sub":[<config-item> ,<config-item> ...]        (for submenu, ignored if "cmd")
+  "top-file":{
+    sub:[
+      {"cap":"Save file", "cmd":"cmd_FileSave"},
+      {"cap":"Lines", 
+       "sub":[
+         {"cap":"Trim all", "cmd":"cCommand_TextTrimSpacesAll"},
+         {"cap":"-"},
+         {"cap":"My Split","cmd":"my_plug,split"},
+       ],
+      },
+    ],
+  },
 ```
+Notes
+ - Value for key `"cap"` is caption for item or submenu.
+ - Pair `"cap":"-"` uses to add menu separator.
+ - Values for key `"cmd"` are 
+  *  names from `py\cudatext_cmd.py` (start with `cmd_` or `cCommand_`),
+  *  strings `"module,method"` for any plugin `module` and `method` in it.
