@@ -31,11 +31,11 @@ After plugin installation (and once app start) file `menu.json` appears in direc
 It allows to repeat (not all but almost) native menu and it is good to start experiments.
 Settings for plugin:
 - Option `"config_menus_from"` point to config file name (as `"menu.json"`) which will be searched into directory `settings`.
-- Option `"config_menus_on_start"` with values `true` or `false` to apply config file whan app starts.
+- Option `"config_menus_on_start"` with values `true` or `false` to apply config file when app starts.
 
 Better to rename file `menu.json` to `my-menu.json` and to write new value in `user.json` for key `"config_menus_from"`. Source `menu.json` can be updated in the future with upgrade of plugin/app.
 
-Note that key `"config_menus_from"` can has different values for different lexers. Thus you can use adaptive menus. For this you need open current lexer settings (`Options/Settings - more/Settings - lexer overide`) and set value for key `"config_menus_from"`.
+Note that key `"config_menus_from"` can has different values for different lexers. Thus you can use adaptive menus. For this you can open current lexer settings (`Options/Settings - more/Settings - lexer overide`) and set value for key `"config_menus_from"`.
 
 Example:
  - In `settings/user.json`
@@ -46,6 +46,19 @@ Example:
     * `"config_menus_from":"menu JSON.json"`
 
 #### JSON file format
+Brief view of file content:
+```
+{
+  "top-file":{"how":"clear", ...all new items for native File menu...},
+  "top-help":{"how":"add", ...additional items for native Help menu...},
+}
+```
+Notes
+ - Root keys (like "top-file"and "top-help" above) must be only from the list
+  *  "top","top-file","top-edit","top-sel","top-sr","top-view","top-op","top-help","text"
+ - Root key "top" uses to rebuild main menu. You can use other names (Find instead Search), change order, skip something (Help?) or add new items.
+ - Root key "text" uses to rebuild context (local) menu 
+
 of file `menu.json` (as default for config menu) has the format.
 File structure is dict with pairs
 ```
