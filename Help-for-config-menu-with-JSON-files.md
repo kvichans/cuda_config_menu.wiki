@@ -28,22 +28,24 @@ Need commands you can find in two collections:
 
 #### Settings 
 After plugin installation (and once app start) file `menu.json` appears in directory `settings`.
-It allows to repeat (not all but almost) native menu and it is good to start experiments.
+It allows to repeat (not all but almost) native menus and it is good to start experiments.
+
 Settings for plugin:
 - Option `"config_menus_from"` point to config file name (as `"menu.json"`) which will be searched into directory `settings`.
-- Option `"config_menus_on_start"` with values `true` or `false` to apply config file when app starts.
+- Option `"config_menus_on_start"` with values `true`/`false` to apply config file when app starts.
+- Option `"config_menus_on_focus"` with values `true`/`false` to apply config file when text editor gets focus. Only `true` allows to use *adaptive menus* (*lexer-menus*).
 
 Better to rename file `menu.json` to `my-menu.json` and to write new value in `user.json` for key `"config_menus_from"`. Source `menu.json` can be updated in the future with upgrade of plugin/app.
 
-Note that key `"config_menus_from"` can has different values for different lexers. Thus you can use adaptive menus. For this you can open current lexer settings (`Options/Settings - more/Settings - lexer overide`) and set value for key `"config_menus_from"`.
+Note that key `"config_menus_from"` can has different values for different lexers. Thus you can use lexer-menus. For this you can open current lexer settings (`Options/Settings - more/Settings - lexer overide`) and set value for key `"config_menus_from"`.
 
 Example:
  - In `settings/user.json`
-    * `"config_menus_from":"menu.json"`
+    * `"config_menus_from":"my-menu.json"` (all my menus)
  - In `settings/lexer Python.json`
-    * `"config_menus_from":"menu Python.json"`
+    * `"config_menus_from":"menu Python.json"` (changes for menus to work with Python)
  - In `settings/lexer JSON.json`
-    * `"config_menus_from":"menu JSON.json"`
+    * `"config_menus_from":"menu JSON.json"` (changes for menus to work with JSON)
 
 #### JSON file format
 Brief view of file content:
@@ -56,6 +58,7 @@ Brief view of file content:
 Notes
  - Root keys (like `"top-file"` and `"top-help"` above) must be only from the list
   *  `"top","top-file","top-edit","top-sel","top-sr","top-view","top-op","top-help","text"`
+ - You can use any subset of the list. Lexer-menus can rebuild only context menu (`"text"`).
  - Root key `"top"` uses to rebuild main menu. You can use other names (Find instead Search), change order, skip something (Help?) or add new items.
  - Root key `"text"` uses to rebuild context (local) menu for editing text.
  - Pair `"how":"clear"` uses to fill *as empty*. It is default.
